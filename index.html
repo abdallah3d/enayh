@@ -20,27 +20,47 @@
   .brand img { height: 12vh; width: auto; display: block; }
   .brand h1 { font-size: 3vh; font-weight: 900; line-height: 1.35; }
   .brand p { font-size: 2vh; color: #cfe6df; margin-top: .6vh; }
-  .clock { text-align: left; direction: ltr; background: var(--green-dark); border-radius: 14px; padding: 1.2vh 1.6vw; min-width: 16vw; }
+  .clock { text-align: left; direction: rtl; background: var(--green-dark); border-radius: 14px; padding: 1.2vh 1.6vw; min-width: 16vw; }
   .clock .time { font-size: 4.6vh; font-weight: 700; line-height: 1.1; }
   .clock .date { font-size: 1.8vh; color: #cfe6df; margin-top: .4vh; }
 
-  main { display: grid; grid-template-columns: 0.95fr 1.45fr 1fr; gap: 1.2vw; padding: 1.6vh 2vw; min-height: 0; }
+  main { display: grid; grid-template-columns: 0.95fr 1.3fr 1.25fr; gap: 1.2vw; padding: 1.6vh 2vw; min-height: 0; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2vh 1.5vw; display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; overflow: hidden; }
   .panel h2 { font-size: 2.3vh; font-weight: 700; color: var(--green); padding-inline-start: 1vw; border-inline-start: 4px solid var(--gold); line-height: 1.2; }
 
-  .counter .toggle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6vh; background: var(--bg); border-radius: 12px; padding: .5vh; }
-  .counter .toggle button { font: inherit; font-size: 1.8vh; white-space: nowrap; border: 0; background: transparent; color: var(--muted); padding: 1.1vh .4vw; border-radius: 9px; cursor: pointer; }
-  .counter .toggle button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .counter .toggle button[aria-pressed="true"] { background: var(--green); color: #fff; }
-  .counter .figure { background: var(--gold-soft); border-radius: 14px; padding: 2vh 1.2vw; }
-  .counter .big { font-size: min(6.8vh, 8vw); font-weight: 700; color: var(--green); line-height: 1.1; overflow-wrap: anywhere; }
-  .counter .unit { font-size: 2.2vh; color: var(--muted); margin-top: .4vh; }
-  .counter .pending { font-size: 1.9vh; color: var(--muted); margin-top: 1vh; line-height: 1.5; }
-  .stats { display: grid; grid-template-columns: 1fr; gap: 1vh; margin-top: auto; }
-  .stats div { background: var(--bg); border-radius: 12px; padding: 1.4vh 1.2vw; display: flex; justify-content: space-between; align-items: center; gap: 1vw; }
-  .stats b { font-size: 3vh; color: var(--ink); white-space: nowrap; }
-  .stats span { font-size: 1.8vh; color: var(--muted); }
-  .src { font-size: 1.5vh; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1vh; }
+  .works-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9vw; }
+  .works-card { border-radius: 12px; padding: 1.4vh 1vw; display: flex; flex-direction: column; gap: .3vh; }
+  .works-card.done { background: #dff0e8; }
+  .works-card.progress { background: var(--gold-soft); }
+  .works-card b { font-size: 3.6vh; line-height: 1.05; font-weight: 900; }
+  .works-card.done b { color: var(--green); }
+  .works-card.progress b { color: #8a5514; }
+  .works-card span { font-size: 1.7vh; color: var(--ink); font-weight: 500; }
+
+  .works-head { display: grid; grid-template-columns: 1fr auto; gap: .8vw; padding: .8vh .9vw; font-size: 1.55vh; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .works-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  .works-page { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .9vh; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .works-page.active { opacity: 1; pointer-events: auto; }
+  .work-row { flex: 1; min-height: 0; background: var(--bg); border-radius: 12px; padding: 1vh .9vw; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .8vw; }
+  .work-info { min-width: 0; display: flex; flex-direction: column; gap: .35vh; }
+  .work-title { font-size: 1.95vh; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .work-sub { font-size: 1.55vh; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .work-status { display: flex; flex-direction: column; align-items: flex-end; gap: .4vh; flex: none; }
+  .work-pill { font-size: 1.45vh; font-weight: 700; padding: .4vh .75vw; border-radius: 99px; white-space: nowrap; }
+  .work-pill.done { background: #dff0e8; color: var(--green); }
+  .work-pill.progress { background: var(--gold-soft); color: #7a4a14; }
+  .work-pill.pending { background: #e8ecea; color: #4d5954; }
+  .work-pct { font-size: 1.55vh; font-weight: 700; color: var(--muted); }
+
+  .works-pager { display: flex; justify-content: center; gap: .45vw; min-height: 1vh; }
+  .works-pager span { width: 1vh; height: 1vh; border-radius: 99px; background: var(--line); transition: all .3s ease; }
+  .works-pager span.active { width: 2.6vh; background: var(--gold); }
+
+  .works-total { background: var(--green); color: #fff; border-radius: 14px; padding: 1.4vh 1.2vw; display: flex; justify-content: space-between; align-items: center; gap: 1vw; box-shadow: inset 0 -3px 0 var(--gold); }
+  .works-total .lbl { font-size: 1.85vh; font-weight: 700; color: #eaf4f1; }
+  .works-total .sub { font-size: 1.45vh; color: #b9d7ce; margin-top: .2vh; }
+  .works-total b { font-size: 4.4vh; line-height: 1; font-weight: 900; white-space: nowrap; }
+  .src { font-size: 1.45vh; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8vh; }
 
   .projects { position: relative; flex: 1; min-height: 0; overflow: hidden; }
   .project-page { position: absolute; inset: 0; display: none; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1vw; }
@@ -52,13 +72,12 @@
   .bar { height: 1.1vh; background: #fff; border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
   .bar div { height: 100%; background: var(--gold); border-radius: 99px; }
 
-  .qr-row { display: flex; align-items: center; gap: 1.2vw; background: var(--gold-soft); border-radius: 14px; padding: 1.2vh 1vw; }
-  .qr-row #qr { width: 12vh; height: 12vh; flex: none; background: #fff; border-radius: 10px; padding: .6vh; }
+  .qr-row { display: flex; align-items: center; justify-content: center; gap: 1.4vw; background: var(--gold-soft); border-radius: 14px; padding: 1.2vh 1.4vw; }
+  .qr-row #qr { width: 11.5vh; height: 11.5vh; flex: none; background: #fff; border-radius: 10px; padding: .6vh; }
   .qr-row #qr img, .qr-row #qr canvas { width: 100% !important; height: 100% !important; display: block; }
-  .qr-row p { font-size: 2vh; color: var(--ink); line-height: 1.6; font-weight: 500; }
-  .qr-item { display: flex; align-items: center; gap: .8vw; flex: 1; min-width: 0; }
-  .qr-item #qr-map { width: 12vh; height: 12vh; flex: none; background: #fff; border-radius: 10px; padding: .6vh; }
-  .qr-item #qr-map img, .qr-item #qr-map canvas { width: 100% !important; height: 100% !important; display: block; }
+  .qr-row .qr-text { display: flex; flex-direction: column; gap: .3vh; }
+  .qr-row .qr-text strong { font-size: 2.2vh; font-weight: 900; color: var(--green); line-height: 1.3; }
+  .qr-row .qr-text span { font-size: 1.75vh; color: var(--muted); font-weight: 500; }
 
   .map-wrap { flex: 1; min-height: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
   .map-wrap iframe { width: 100%; height: calc(100% + 70px); margin-top: -70px; border: 0; display: block; }
@@ -102,30 +121,36 @@
   </header>
 
   <main>
-    <section class="panel counter">
-      <h2>إجمالي التبرعات</h2>
-      <div class="toggle" role="group" aria-label="نطاق العداد">
-        <button id="btn-month" aria-pressed="false">هذا الشهر</button>
-        <button id="btn-store" aria-pressed="true">المتجر كامل</button>
+    <section class="panel works-panel">
+      <h2>أعمال الجمعية</h2>
+      <div class="works-summary">
+        <div class="works-card done"><b id="works-done">0</b><span>مسجد تم إنجازه</span></div>
+        <div class="works-card progress"><b id="works-progress">0</b><span>مسجد جاري العمل عليه</span></div>
       </div>
-      <div class="figure">
-        <div class="big" id="counter-value">—</div>
-        <div class="unit" id="counter-unit">ريال</div>
-        <div class="pending" id="counter-note"></div>
+      <div>
+        <div class="works-head"><span>العمل / المسجد</span><span>الحالة</span></div>
       </div>
-      <div class="stats">
-        <div><span>عدد التبرعات</span><b id="count-donations">—</b></div>
-        <div><span>عدد المشاريع المعروضة</span><b id="count-projects">0</b></div>
+      <div class="works-wrap" id="works-list"></div>
+      <div class="works-pager" id="works-pager" aria-hidden="true"></div>
+      <div class="works-total">
+        <div>
+          <div class="lbl">إجمالي الأعمال</div>
+          <div class="sub">منجز وجاري العمل عليه</div>
+        </div>
+        <b id="works-total">0</b>
       </div>
-      <p class="src">المصدر: موقع enayh.sa · آخر تحديث للبيانات: 29 ديسمبر 2026</p>
+      <p class="src" id="works-note">بيانات تجريبية للعرض · تُحدَّث من CONFIG داخل الملف</p>
     </section>
 
     <section class="panel">
       <h2>مشاريع تنتظر دعمكم</h2>
       <div class="projects" id="projects"></div>
       <div class="qr-row">
-        <div class="qr-item"><div id="qr"></div><p>امسح للتبرع<br>enayh.sa</p></div>
-        <div class="qr-item"><div id="qr-map"></div><p>موقع المقر<br>الجديد</p></div>
+        <div id="qr"></div>
+        <div class="qr-text">
+          <strong>امسح للتبرع عبر المتجر الإلكتروني</strong>
+          <span>enayh.sa</span>
+        </div>
       </div>
     </section>
 
@@ -149,13 +174,25 @@
 /* ===== الإعدادات: عدّل هنا فقط ===== */
 const CONFIG = {
   storeUrl: "https://enayh.sa",
-  hqUrl: "https://maps.app.goo.gl/dtMnf4Rckxcp6VBz6?g_st=ic",
-  // الأرقام الظاهرة اليوم من موقع enayh.sa (مجموع المشاريع الـ 11، وعدد التبرعات 185)
-  // الشهر والعام يُعبّآن من تصدير المتجر، واتركهما null حتى ذلك
-  donations: {
-    month: { amount: null, count: null },
-    store: { amount: 196476, count: 185 }
+  // عداد أعمال الجمعية أعلى وأسفل العمود الأيمن:
+  // اترك القيم null ليحسبها تلقائياً من قائمة works، أو اكتب الأرقام الإجمالية مباشرة
+  worksSummary: {
+    done: null,
+    inProgress: null
   },
+  // جدول أعمال الجمعية (بيانات تجريبية مؤقتة — استبدلها بالأعمال الفعلية لاحقاً)
+  // status: "done" (تم الإنجاز) | "progress" (جاري العمل) | "pending" (قيد التجهيز)
+  works: [
+    { work: "صيانة شاملة وتكييف", place: "مسجد تجريبي ١", status: "done", pct: 100 },
+    { work: "فرش وتجهيز المصلى", place: "مسجد تجريبي ٢", status: "progress", pct: 70 },
+    { work: "ترميم وتأهيل دورات المياه", place: "مسجد تجريبي ٣", status: "done", pct: 100 },
+    { work: "إنارة وصيانة كهرباء", place: "مسجد تجريبي ٤", status: "progress", pct: 45 },
+    { work: "سقيا وبرادات ماء", place: "مسجد تجريبي ٥", status: "done", pct: 100 },
+    { work: "نظافة وتعقيم دوري", place: "مسجد تجريبي ٦", status: "done", pct: 100 },
+    { work: "صيانة عاجلة للسقف", place: "مسجد تجريبي ٧", status: "progress", pct: 60 },
+    { work: "تجهيز نظام صوتي", place: "مسجد تجريبي ٨", status: "pending", pct: 20 }
+  ],
+  worksNote: "بيانات تجريبية للعرض · تُحدَّث من CONFIG داخل الملف",
   projects: [
     { name: "صيانة عامة", place: "مسجد عبدالعزيز الجميل", collected: 115131, goal: 276313, donors: 18 },
     { name: "سقيا الماء", place: "مشروع سقيا المصلين", collected: 40270, goal: 150000, donors: null },
@@ -176,6 +213,7 @@ const CONFIG = {
     "استقبال مدير جمعية باسم بالحائل",
     "زيارة المدير التنفيذي لجمعية رفق لرعاية الأيتام بحائل"
   ],
+  rotateWorksEvery: 8000,
   rotateProjectsEvery: 10000
 };
 /* ================================== */
@@ -192,34 +230,84 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-// العداد
-let mode = 'store';
-const modeButtons = { month: 'btn-month', store: 'btn-store' };
-function renderCounter() {
-  const data = CONFIG.donations[mode];
-  const val = document.getElementById('counter-value');
-  const note = document.getElementById('counter-note');
-  if (data.amount === null) {
-    val.textContent = '—';
-    note.textContent = mode === 'store' ? '' : 'بانتظار تصدير الشهر من سلة';
-  } else {
-    val.textContent = fmt(data.amount);
-    note.textContent = '';
+// عداد رقمي متحرك بهدوء عند فتح الشاشة
+function animateCount(el, target, duration = 900) {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || target <= 0) {
+    el.textContent = fmt(target);
+    return;
   }
-  document.getElementById('count-donations').textContent = data.count === null ? '—' : fmt(data.count);
-  document.getElementById('count-projects').textContent = fmt(CONFIG.projects.length);
-  Object.entries(modeButtons).forEach(([k, id]) => document.getElementById(id).setAttribute('aria-pressed', k === mode));
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = fmt(Math.round(target * eased));
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
 }
-Object.entries(modeButtons).forEach(([k, id]) => {
-  document.getElementById(id).onclick = () => { mode = k; renderCounter(); };
-});
-renderCounter();
-setInterval(() => {
-  const next = mode === 'month' ? 'store' : 'month';
-  if (CONFIG.donations[next].amount === null) return;
-  mode = next;
-  renderCounter();
-}, 60000);
+
+// أعمال الجمعية: ملخّص الحالة + جدول متبدّل تلقائياً + عداد رقمي أسفل المربع
+const doneCount = CONFIG.worksSummary.done !== null
+  ? CONFIG.worksSummary.done
+  : CONFIG.works.filter(w => w.status === 'done').length;
+const progressCount = CONFIG.worksSummary.inProgress !== null
+  ? CONFIG.worksSummary.inProgress
+  : CONFIG.works.filter(w => w.status === 'progress').length;
+const totalWorks = doneCount + progressCount;
+
+animateCount(document.getElementById('works-done'), doneCount);
+animateCount(document.getElementById('works-progress'), progressCount);
+animateCount(document.getElementById('works-total'), totalWorks);
+document.getElementById('works-note').textContent = CONFIG.worksNote;
+
+const workStatusMeta = {
+  done: { label: 'تم الإنجاز', cls: 'done' },
+  progress: { label: 'جاري العمل', cls: 'progress' },
+  pending: { label: 'قيد التجهيز', cls: 'pending' }
+};
+const worksListEl = document.getElementById('works-list');
+const worksPagerEl = document.getElementById('works-pager');
+const worksPerPage = 4;
+
+for (let i = 0; i < CONFIG.works.length; i += worksPerPage) {
+  const page = document.createElement('div');
+  page.className = 'works-page';
+  CONFIG.works.slice(i, i + worksPerPage).forEach(w => {
+    const meta = workStatusMeta[w.status] || workStatusMeta.pending;
+    const row = document.createElement('div');
+    row.className = 'work-row';
+    const pctText = typeof w.pct === 'number' ? w.pct + '%' : '';
+    row.innerHTML =
+      '<div class="work-info"><div class="work-title"></div><div class="work-sub"></div></div>' +
+      '<div class="work-status"><span class="work-pill ' + meta.cls + '">' + meta.label + '</span>' +
+      (pctText ? '<span class="work-pct">' + pctText + '</span>' : '') + '</div>';
+    row.querySelector('.work-title').textContent = w.work;
+    row.querySelector('.work-sub').textContent = w.place;
+    page.appendChild(row);
+  });
+  worksListEl.appendChild(page);
+}
+
+const workPages = worksListEl.querySelectorAll('.works-page');
+const workDots = [];
+if (workPages.length > 1) {
+  workPages.forEach(() => {
+    const dot = document.createElement('span');
+    worksPagerEl.appendChild(dot);
+    workDots.push(dot);
+  });
+}
+let workPageIndex = 0;
+function showWorksPage() {
+  workPages.forEach((p, i) => p.classList.toggle('active', i === workPageIndex));
+  workDots.forEach((d, i) => d.classList.toggle('active', i === workPageIndex));
+  workPageIndex = (workPageIndex + 1) % workPages.length;
+}
+if (workPages.length > 0) {
+  showWorksPage();
+  if (workPages.length > 1) setInterval(showWorksPage, CONFIG.rotateWorksEvery);
+}
 
 // المشاريع: بطاقات بحالة واضحة، وصفحات تتبدل كل بضع ثوانٍ
 const projectsEl = document.getElementById('projects');
@@ -262,7 +350,6 @@ if (pageEls.length > 1) setInterval(showPage, CONFIG.rotateProjectsEvery);
 
 // باركود QR للمتجر
 new QRCode(document.getElementById('qr'), { text: CONFIG.storeUrl, width: 160, height: 160, colorDark: '#005943', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
-new QRCode(document.getElementById('qr-map'), { text: CONFIG.hqUrl, width: 160, height: 160, colorDark: '#005943', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
 
 // نسختان متطابقتان من الشريط لتكرار سلس بلا فراغ
 const tickerEl = document.getElementById('ticker');
