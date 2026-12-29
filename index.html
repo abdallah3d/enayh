@@ -32,6 +32,7 @@
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2vh 1.5vw; display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; overflow: hidden; }
   .panel h2 { font-size: 2.3vh; font-weight: 700; color: var(--green); padding-inline-start: 1vw; border-inline-start: 4px solid var(--gold); line-height: 1.2; }
 
+  [hidden] { display: none !important; }
   .works-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9vw; }
   .works-card { border-radius: 12px; padding: 1.4vh 1vw; display: flex; flex-direction: column; gap: .3vh; }
   .works-card.done { background: #dff0e8; }
@@ -136,16 +137,16 @@
   <main>
     <section class="panel works-panel">
       <h2>أعمال الجمعية</h2>
-      <div class="works-summary">
+      <div class="works-summary" hidden>
         <div class="works-card done"><b id="works-done">0</b><span>مسجد تم إنجازه</span></div>
         <div class="works-card progress"><b id="works-progress">0</b><span>مسجد جاري العمل عليه</span></div>
       </div>
       <div>
-        <div class="works-head"><span>العمل / المسجد</span><span>الحالة</span></div>
+        <div class="works-head"><span>المشروع</span><span>الحالة والنسبة</span></div>
       </div>
       <div class="works-wrap" id="works-list"></div>
       <div class="works-pager" id="works-pager" aria-hidden="true"></div>
-      <div class="works-total">
+      <div class="works-total" hidden>
         <div>
           <div class="lbl">إجمالي الأعمال</div>
           <div class="sub">منجز وجاري العمل عليه</div>
@@ -197,12 +198,12 @@ const CONFIG = {
   // status: "done" (تم الإنجاز) | "progress" (جاري العمل) | "pending" (قيد التجهيز)
   // pct: نسبة الإنجاز (رقم مثل 65، أو نص مثل "قريباً"، أو null للإخفاء)
   works: [
-    { work: "إنشاء مسجد الخطيب", place: "مشروع إنشاء مسجد", status: "progress", pct: "قريباً" },
-    { work: "إنشاء مسجد عناية الثالث بالمدائن", place: "مشروع إنشاء مسجد", status: "progress", pct: "قريباً" },
-    { work: "إنشاء مسجد عناية الرابع بالمصيف", place: "مشروع إنشاء مسجد", status: "progress", pct: "قريباً" },
-    { work: "ترميم مسجد الخليفي", place: "مشروع ترميم مسجد", status: "progress", pct: "قريباً" },
-    { work: "ترميم جامع الحميراء", place: "مشروع ترميم جامع", status: "progress", pct: "قريباً" },
-    { work: "مصلى حديقة الأمير عبدالعزيز بن سعد", place: "مشروع مصلى", status: "progress", pct: "قريباً" }
+    { work: "مشروع إنشاء مسجد الخطيب", place: "", status: "progress", pct: "قريباً" },
+    { work: "مشروع إنشاء مسجد عناية الثالث بالمدائن", place: "", status: "progress", pct: "قريباً" },
+    { work: "مشروع إنشاء مسجد عناية الرابع بالمصيف", place: "", status: "progress", pct: "قريباً" },
+    { work: "مشروع ترميم مسجد الخليفي", place: "", status: "progress", pct: "قريباً" },
+    { work: "مشروع ترميم جامع الحميراء", place: "", status: "progress", pct: "قريباً" },
+    { work: "مشروع مصلى حديقة الأمير عبدالعزيز بن سعد", place: "", status: "progress", pct: "قريباً" }
   ],
   projects: [
     { name: "صيانة عامة", place: "مسجد عبدالعزيز الجميل", collected: 115131, goal: 276313, donors: 18 },
@@ -351,7 +352,7 @@ const workStatusMeta = {
 };
 const worksListEl = document.getElementById('works-list');
 const worksPagerEl = document.getElementById('works-pager');
-const worksPerPage = 4;
+const worksPerPage = 6;
 
 for (let i = 0; i < CONFIG.works.length; i += worksPerPage) {
   const page = document.createElement('div');
@@ -360,13 +361,17 @@ for (let i = 0; i < CONFIG.works.length; i += worksPerPage) {
     const meta = workStatusMeta[w.status] || workStatusMeta.pending;
     const row = document.createElement('div');
     row.className = 'work-row';
-    const pctText = typeof w.pct === 'number' ? w.pct + '%' : (w.pct ? String(w.pct) : '');
+    const pctText = typeof w.pct === 'number'
+      ? 'النسبة: ' + w.pct + '%'
+      : (w.pct ? 'النسبة: ' + String(w.pct) : '');
     row.innerHTML =
-      '<div class="work-info"><div class="work-title"></div><div class="work-sub"></div></div>' +
+      '<div class="work-info"><div class="work-title"></div>' +
+      (w.place ? '<div class="work-sub"></div>' : '') + '</div>' +
       '<div class="work-status"><span class="work-pill ' + meta.cls + '">' + meta.label + '</span>' +
-      (pctText ? '<span class="work-pct">' + pctText + '</span>' : '') + '</div>';
+      (pctText ? '<span class="work-pct"></span>' : '') + '</div>';
     row.querySelector('.work-title').textContent = w.work;
-    row.querySelector('.work-sub').textContent = w.place;
+    if (w.place) row.querySelector('.work-sub').textContent = w.place;
+    if (pctText) row.querySelector('.work-pct').textContent = pctText;
     page.appendChild(row);
   });
   worksListEl.appendChild(page);
