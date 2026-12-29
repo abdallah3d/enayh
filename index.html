@@ -271,6 +271,30 @@ for (let k = 0; k < 2; k++) {
   s.textContent = newsLine;
   tickerEl.appendChild(s);
 }
+
+// فحص هادئ لتحديثات الصفحة (كل 5 دقائق) — يعيد التحميل فقط عند رفع نسخة جديدة
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  const pageUrl = location.href.split('#')[0];
+  let pageVersion = null;
+  const checkForUpdate = async () => {
+    try {
+      const res = await fetch(pageUrl, { method: 'HEAD', cache: 'no-store' });
+      if (!res.ok) return;
+      const version = res.headers.get('etag') || res.headers.get('last-modified');
+      if (!version) return;
+      if (pageVersion === null) {
+        pageVersion = version;
+      } else if (version !== pageVersion) {
+        await fetch(pageUrl, { cache: 'reload' }).catch(() => {});
+        location.reload();
+      }
+    } catch (_) {
+      // تجاهل أخطاء الشبكة المؤقتة حتى لا يتأثر العرض
+    }
+  };
+  checkForUpdate();
+  setInterval(checkForUpdate, 5 * 60 * 1000);
+}
 </script>
 </body>
 </html>
