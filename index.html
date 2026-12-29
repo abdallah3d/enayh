@@ -195,14 +195,14 @@ const CONFIG = {
   },
   // جدول أعمال الجمعية
   // status: "done" (تم الإنجاز) | "progress" (جاري العمل) | "pending" (قيد التجهيز)
-  // pct: نسبة الإنجاز (null لإخفاء النسبة حتى تُضاف)
+  // pct: نسبة الإنجاز (رقم مثل 65، أو نص مثل "قريباً"، أو null للإخفاء)
   works: [
-    { work: "إنشاء مسجد الخطيب", place: "مشروع إنشاء مسجد", status: "progress", pct: null },
-    { work: "إنشاء مسجد عناية الثالث بالمدائن", place: "مشروع إنشاء مسجد", status: "progress", pct: null },
-    { work: "إنشاء مسجد عناية الرابع بالمصيف", place: "مشروع إنشاء مسجد", status: "progress", pct: null },
-    { work: "ترميم مسجد الخليفي", place: "مشروع ترميم مسجد", status: "progress", pct: null },
-    { work: "ترميم جامع الحميراء", place: "مشروع ترميم جامع", status: "progress", pct: null },
-    { work: "مصلى حديقة الأمير عبدالعزيز بن سعد", place: "مشروع مصلى", status: "progress", pct: null },
+    { work: "إنشاء مسجد الخطيب", place: "مشروع إنشاء مسجد", status: "progress", pct: "قريباً" },
+    { work: "إنشاء مسجد عناية الثالث بالمدائن", place: "مشروع إنشاء مسجد", status: "progress", pct: "قريباً" },
+    { work: "إنشاء مسجد عناية الرابع بالمصيف", place: "مشروع إنشاء مسجد", status: "progress", pct: "قريباً" },
+    { work: "ترميم مسجد الخليفي", place: "مشروع ترميم مسجد", status: "progress", pct: "قريباً" },
+    { work: "ترميم جامع الحميراء", place: "مشروع ترميم جامع", status: "progress", pct: "قريباً" },
+    { work: "مصلى حديقة الأمير عبدالعزيز بن سعد", place: "مشروع مصلى", status: "progress", pct: "قريباً" },
     { work: "صيانة شاملة وتكييف", place: "برنامج العناية بالمساجد", status: "done", pct: 100 },
     { work: "فرش وتجهيز المصلى", place: "برنامج الفرش والتأثيث", status: "progress", pct: 70 },
     { work: "ترميم وتأهيل دورات المياه", place: "برنامج الترميم والتأهيل", status: "done", pct: 100 },
@@ -368,7 +368,7 @@ for (let i = 0; i < CONFIG.works.length; i += worksPerPage) {
     const meta = workStatusMeta[w.status] || workStatusMeta.pending;
     const row = document.createElement('div');
     row.className = 'work-row';
-    const pctText = typeof w.pct === 'number' ? w.pct + '%' : '';
+    const pctText = typeof w.pct === 'number' ? w.pct + '%' : (w.pct ? String(w.pct) : '');
     row.innerHTML =
       '<div class="work-info"><div class="work-title"></div><div class="work-sub"></div></div>' +
       '<div class="work-status"><span class="work-pill ' + meta.cls + '">' + meta.label + '</span>' +
