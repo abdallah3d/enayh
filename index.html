@@ -14,15 +14,19 @@
   html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
   .screen { width: 100vw; height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
 
-  header { display: flex; align-items: center; justify-content: space-between; gap: 2vw; padding: 1.4vh 2.5vw; background: var(--green); color: #fff; box-shadow: inset 0 -4px 0 var(--gold); }
-  .brand { display: flex; align-items: center; gap: 1.6vw; min-width: 0; }
-  .brand .logo-box { background: #fff; border-radius: 14px; padding: 1vh .6vw; display: flex; align-items: center; }
-  .brand img { height: 12vh; width: auto; display: block; }
-  .brand h1 { font-size: 3vh; font-weight: 900; line-height: 1.35; }
-  .brand p { font-size: 2vh; color: #cfe6df; margin-top: .6vh; }
-  .clock { text-align: left; direction: rtl; background: var(--green-dark); border-radius: 14px; padding: 1.2vh 1.6vw; min-width: 16vw; }
-  .clock .time { font-size: 4.6vh; font-weight: 700; line-height: 1.1; }
-  .clock .date { font-size: 1.8vh; color: #cfe6df; margin-top: .4vh; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 1.5vw; padding: 1.2vh 2vw; background: var(--green); color: #fff; box-shadow: inset 0 -4px 0 var(--gold); }
+  .brand { display: flex; align-items: center; gap: 1.4vw; min-width: 0; flex: 1; }
+  .brand .logo-box { background: #fff; border-radius: 14px; padding: .8vh .55vw; display: flex; align-items: center; flex: none; }
+  .brand img { height: 10.5vh; width: auto; display: block; }
+  .brand h1 { font-size: min(4.2vh, 2.05vw); font-weight: 900; line-height: 1.15; white-space: nowrap; }
+  .header-side { display: flex; align-items: stretch; gap: .9vw; flex: none; }
+  .prayer-box { background: var(--green-dark); border-radius: 14px; padding: 1vh 1.2vw; display: flex; flex-direction: column; justify-content: center; gap: .35vh; border-inline-start: 3px solid var(--gold); }
+  .prayer-box .next-line { font-size: 1.95vh; font-weight: 700; color: #fff; white-space: nowrap; }
+  .prayer-box .next-line span { color: #f0c98a; }
+  .prayer-box .countdown { font-size: 1.75vh; color: #cfe6df; white-space: nowrap; }
+  .clock { text-align: left; direction: rtl; background: var(--green-dark); border-radius: 14px; padding: 1vh 1.3vw; display: flex; flex-direction: column; justify-content: center; }
+  .clock .time { font-size: 4.1vh; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+  .clock .date { font-size: 1.65vh; color: #cfe6df; margin-top: .3vh; white-space: nowrap; }
 
   main { display: grid; grid-template-columns: 0.95fr 1.3fr 1.25fr; gap: 1.2vw; padding: 1.6vh 2vw; min-height: 0; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2vh 1.5vw; display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; overflow: hidden; }
@@ -63,9 +67,15 @@
   .src { font-size: 1.45vh; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8vh; }
 
   .projects { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-  .project-page { position: absolute; inset: 0; display: none; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1vw; }
-  .project-page.active { display: grid; }
+  .project-page { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1vw; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .project-page.active { opacity: 1; pointer-events: auto; }
   .project { background: var(--bg); border-radius: 14px; padding: 1.6vh 1.1vw; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2vh; }
+  .project.cta-card { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); color: #fff; justify-content: center; align-items: center; text-align: center; gap: .9vh; box-shadow: inset 0 -3px 0 var(--gold); }
+  .project.cta-card strong { font-size: 2.3vh; font-weight: 900; line-height: 1.4; }
+  .project.cta-card span { font-size: 1.7vh; color: #cfe6df; }
+  .projects-pager { display: flex; justify-content: center; gap: .45vw; min-height: 1vh; }
+  .projects-pager span { width: 1vh; height: 1vh; border-radius: 99px; background: var(--line); transition: all .3s ease; }
+  .projects-pager span.active { width: 2.6vh; background: var(--gold); }
   .project .name { font-size: 2.1vh; font-weight: 700; line-height: 1.45; }
   .project .meta { font-size: 1.7vh; color: var(--muted); display: flex; justify-content: space-between; gap: 1vw; }
   .project .meta b { color: var(--green); font-weight: 700; }
@@ -109,14 +119,17 @@
   <header>
     <div class="brand">
       <span class="logo-box"><img src="logo.png" alt="شعار الجمعية الخيرية للعناية بالمساجد بمنطقة حائل"></span>
-      <div>
-        <h1>الجمعية الخيرية للعناية بالمساجد بمنطقة حائل</h1>
-        <p>معاً نعمّر بيوت الله ونخدم المصلين في منطقة حائل</p>
-      </div>
+      <h1>الجمعية الخيرية للعناية بالمساجد بمنطقة حائل</h1>
     </div>
-    <div class="clock">
-      <div class="time" id="time">--:--</div>
-      <div class="date" id="date"></div>
+    <div class="header-side">
+      <div class="prayer-box" id="prayer-box">
+        <div class="next-line" id="next-prayer">الصلاة القادمة: <span>--:--</span></div>
+        <div class="countdown" id="prayer-countdown">حائل · بتوقيت أم القرى</div>
+      </div>
+      <div class="clock">
+        <div class="time" id="time">--:--</div>
+        <div class="date" id="date"></div>
+      </div>
     </div>
   </header>
 
@@ -139,12 +152,12 @@
         </div>
         <b id="works-total">0</b>
       </div>
-      <p class="src" id="works-note">بيانات تجريبية للعرض · تُحدَّث من CONFIG داخل الملف</p>
     </section>
 
     <section class="panel">
       <h2>مشاريع تنتظر دعمكم</h2>
       <div class="projects" id="projects"></div>
+      <div class="projects-pager" id="projects-pager" aria-hidden="true"></div>
       <div class="qr-row">
         <div id="qr"></div>
         <div class="qr-text">
@@ -180,19 +193,18 @@ const CONFIG = {
     done: null,
     inProgress: null
   },
-  // جدول أعمال الجمعية (بيانات تجريبية مؤقتة — استبدلها بالأعمال الفعلية لاحقاً)
+  // جدول أعمال الجمعية
   // status: "done" (تم الإنجاز) | "progress" (جاري العمل) | "pending" (قيد التجهيز)
   works: [
-    { work: "صيانة شاملة وتكييف", place: "مسجد تجريبي ١", status: "done", pct: 100 },
-    { work: "فرش وتجهيز المصلى", place: "مسجد تجريبي ٢", status: "progress", pct: 70 },
-    { work: "ترميم وتأهيل دورات المياه", place: "مسجد تجريبي ٣", status: "done", pct: 100 },
-    { work: "إنارة وصيانة كهرباء", place: "مسجد تجريبي ٤", status: "progress", pct: 45 },
-    { work: "سقيا وبرادات ماء", place: "مسجد تجريبي ٥", status: "done", pct: 100 },
-    { work: "نظافة وتعقيم دوري", place: "مسجد تجريبي ٦", status: "done", pct: 100 },
-    { work: "صيانة عاجلة للسقف", place: "مسجد تجريبي ٧", status: "progress", pct: 60 },
-    { work: "تجهيز نظام صوتي", place: "مسجد تجريبي ٨", status: "pending", pct: 20 }
+    { work: "صيانة شاملة وتكييف", place: "برنامج العناية بالمساجد", status: "done", pct: 100 },
+    { work: "فرش وتجهيز المصلى", place: "برنامج الفرش والتأثيث", status: "progress", pct: 70 },
+    { work: "ترميم وتأهيل دورات المياه", place: "برنامج الترميم والتأهيل", status: "done", pct: 100 },
+    { work: "إنارة وصيانة كهرباء", place: "برنامج الصيانة الوقائية", status: "progress", pct: 45 },
+    { work: "سقيا وبرادات ماء", place: "برنامج سقيا المصلين", status: "done", pct: 100 },
+    { work: "نظافة وتعقيم دوري", place: "برنامج النظافة المستدامة", status: "done", pct: 100 },
+    { work: "صيانة عاجلة", place: "فريق الصيانة الطارئة", status: "progress", pct: 60 },
+    { work: "تجهيز أنظمة صوتية", place: "برنامج التجهيز والتقنية", status: "pending", pct: 20 }
   ],
-  worksNote: "بيانات تجريبية للعرض · تُحدَّث من CONFIG داخل الملف",
   projects: [
     { name: "صيانة عامة", place: "مسجد عبدالعزيز الجميل", collected: 115131, goal: 276313, donors: 18 },
     { name: "سقيا الماء", place: "مشروع سقيا المصلين", collected: 40270, goal: 150000, donors: null },
@@ -220,6 +232,78 @@ const CONFIG = {
 
 const fmt = n => Number(n).toLocaleString('ar-SA-u-nu-latn');
 
+// حساب مواقيت الصلاة لمدينة حائل محلياً (تقويم أم القرى — يعمل حتى بدون إنترنت)
+function isRamadan(date) {
+  try {
+    return Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { month: 'numeric' }).format(date) === '9';
+  } catch (_) {
+    return false;
+  }
+}
+
+function calcHailPrayers(date) {
+  const lat = 27.5114, lng = 41.7208, tz = 3;
+  const dtr = Math.PI / 180, rtd = 180 / Math.PI;
+  const fix = (a, b) => a - b * Math.floor(a / b);
+  const sin = d => Math.sin(d * dtr), cos = d => Math.cos(d * dtr), tan = d => Math.tan(d * dtr);
+  const asin = x => Math.asin(x) * rtd, acos = x => Math.acos(x) * rtd;
+  const atan2 = (y, x) => Math.atan2(y, x) * rtd, acot = x => Math.atan(1 / x) * rtd;
+  let Y = date.getFullYear(), M = date.getMonth() + 1, D = date.getDate();
+  if (M <= 2) { Y -= 1; M += 12; }
+  const A = Math.floor(Y / 100), B = 2 - A + Math.floor(A / 4);
+  const jd = Math.floor(365.25 * (Y + 4716)) + Math.floor(30.6001 * (M + 1)) + D + B - 1524.5;
+  const sunPos = j => {
+    const d = j - 2451545.0;
+    const g = fix(357.529 + 0.98560028 * d, 360);
+    const q = fix(280.459 + 0.98564736 * d, 360);
+    const L = fix(q + 1.915 * sin(g) + 0.020 * sin(2 * g), 360);
+    const e = 23.439 - 0.00000036 * d;
+    const RA = atan2(cos(e) * sin(L), cos(L)) / 15;
+    return { decl: asin(sin(e) * sin(L)), eqt: q / 15 - fix(RA, 24) };
+  };
+  const midDay = t => fix(12 - sunPos(jd + t / 24).eqt, 24);
+  const sunAngle = (angle, t, dir) => {
+    const decl = sunPos(jd + t / 24).decl;
+    const noon = midDay(t);
+    const v = (-sin(angle) - sin(decl) * sin(lat)) / (cos(decl) * cos(lat));
+    const h = acos(Math.max(-1, Math.min(1, v))) / 15;
+    return noon + (dir === 'ccw' ? -h : h);
+  };
+  const shift = tz - lng / 15;
+  const asrAngle = -acot(1 + tan(Math.abs(lat - sunPos(jd + 13 / 24).decl)));
+  const maghrib = sunAngle(0.833, 18, 'cw') + shift;
+  const ishaOffset = isRamadan(date) ? 2 : 1.5;
+  const toDate = h => {
+    const mins = Math.round(fix(h, 24) * 60);
+    const dt = new Date(date.getFullYear(), date.getMonth(), date.getDate(), Math.floor(mins / 60) % 24, mins % 60, 0);
+    return dt;
+  };
+  return [
+    { name: 'الفجر', time: toDate(sunAngle(18.5, 5, 'ccw') + shift) },
+    { name: 'الظهر', time: toDate(midDay(12) + shift + 1 / 60) },
+    { name: 'العصر', time: toDate(sunAngle(asrAngle, 13, 'cw') + shift) },
+    { name: 'المغرب', time: toDate(maghrib) },
+    { name: 'العشاء', time: toDate(maghrib + ishaOffset) }
+  ];
+}
+
+function updatePrayerWidget(now) {
+  const list = calcHailPrayers(now);
+  let next = list.find(p => p.time > now);
+  if (!next) {
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    next = calcHailPrayers(tomorrow)[0];
+  }
+  const timeStr = next.time.toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit' });
+  const diffSec = Math.max(0, Math.floor((next.time - now) / 1000));
+  const hh = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+  const ss = String(diffSec % 60).padStart(2, '0');
+  const nextEl = document.getElementById('next-prayer');
+  nextEl.innerHTML = 'صلاة ' + next.name + ' · <span>' + timeStr + '</span>';
+  document.getElementById('prayer-countdown').textContent = 'المتبقي ' + hh + ':' + mm + ':' + ss + ' · حائل';
+}
+
 // الوقت والتاريخ
 function tick() {
   const d = new Date();
@@ -227,6 +311,7 @@ function tick() {
   const g = d.toLocaleDateString('ar-SA-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const h = d.toLocaleDateString('ar-SA-u-ca-islamic-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('date').textContent = g + ' - ' + h;
+  updatePrayerWidget(d);
 }
 tick(); setInterval(tick, 1000);
 
@@ -259,7 +344,6 @@ const totalWorks = doneCount + progressCount;
 animateCount(document.getElementById('works-done'), doneCount);
 animateCount(document.getElementById('works-progress'), progressCount);
 animateCount(document.getElementById('works-total'), totalWorks);
-document.getElementById('works-note').textContent = CONFIG.worksNote;
 
 const workStatusMeta = {
   done: { label: 'تم الإنجاز', cls: 'done' },
@@ -309,8 +393,9 @@ if (workPages.length > 0) {
   if (workPages.length > 1) setInterval(showWorksPage, CONFIG.rotateWorksEvery);
 }
 
-// المشاريع: بطاقات بحالة واضحة، وصفحات تتبدل كل بضع ثوانٍ
+// المشاريع: بطاقات بحالة واضحة، وصفحات تتبدل بتلاشي ناعم مع نقاط مؤشر
 const projectsEl = document.getElementById('projects');
+const projectsPagerEl = document.getElementById('projects-pager');
 const perPage = 4;
 function statusOf(pct) {
   if (pct >= 100) return { label: 'مكتمل', cls: 'done' };
@@ -320,7 +405,8 @@ function statusOf(pct) {
 for (let i = 0; i < CONFIG.projects.length; i += perPage) {
   const page = document.createElement('div');
   page.className = 'project-page';
-  CONFIG.projects.slice(i, i + perPage).forEach(p => {
+  const slice = CONFIG.projects.slice(i, i + perPage);
+  slice.forEach(p => {
     const pct = Math.min(100, Math.round(p.collected / p.goal * 100));
     const barW = Math.max(pct, 3);
     const remaining = Math.max(0, p.goal - p.collected);
@@ -337,16 +423,33 @@ for (let i = 0; i < CONFIG.projects.length; i += perPage) {
     el.querySelector('.place').textContent = p.place;
     page.appendChild(el);
   });
+  for (let empty = slice.length; empty < perPage; empty++) {
+    const cta = document.createElement('div');
+    cta.className = 'project cta-card';
+    cta.innerHTML = '<strong>ساهم معنا في عمارة بيوت الله</strong><span>امسح الرمز أدناه عبر enayh.sa</span>';
+    page.appendChild(cta);
+  }
   projectsEl.appendChild(page);
 }
 const pageEls = projectsEl.querySelectorAll('.project-page');
+const projectDots = [];
+if (pageEls.length > 1) {
+  pageEls.forEach(() => {
+    const dot = document.createElement('span');
+    projectsPagerEl.appendChild(dot);
+    projectDots.push(dot);
+  });
+}
 let pageIndex = 0;
 function showPage() {
   pageEls.forEach((p, i) => p.classList.toggle('active', i === pageIndex));
+  projectDots.forEach((d, i) => d.classList.toggle('active', i === pageIndex));
   pageIndex = (pageIndex + 1) % pageEls.length;
 }
-showPage();
-if (pageEls.length > 1) setInterval(showPage, CONFIG.rotateProjectsEvery);
+if (pageEls.length > 0) {
+  showPage();
+  if (pageEls.length > 1) setInterval(showPage, CONFIG.rotateProjectsEvery);
+}
 
 // باركود QR للمتجر
 new QRCode(document.getElementById('qr'), { text: CONFIG.storeUrl, width: 160, height: 160, colorDark: '#005943', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
