@@ -29,8 +29,8 @@
   .clock .date { font-size: 1.65vh; color: #cfe6df; margin-top: .3vh; white-space: nowrap; }
 
   main { display: grid; grid-template-columns: 0.95fr 1.3fr 1.25fr; gap: 1.2vw; padding: 1.6vh 2vw; min-height: 0; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 2vh 1.5vw; display: flex; flex-direction: column; gap: 1.5vh; min-height: 0; overflow: hidden; }
-  .panel h2 { font-size: 2.3vh; font-weight: 700; color: var(--green); padding-inline-start: 1vw; border-inline-start: 4px solid var(--gold); line-height: 1.2; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 2vh 1.4vw; display: flex; flex-direction: column; gap: 1.4vh; min-height: 0; overflow: hidden; box-shadow: 0 6px 20px rgba(0, 67, 58, .055); }
+  .panel h2 { font-size: 2.35vh; font-weight: 900; color: var(--green); padding-inline-start: .95vw; border-inline-start: 4px solid var(--gold); line-height: 1.2; }
 
   [hidden] { display: none !important; }
   .works-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9vw; }
@@ -42,20 +42,28 @@
   .works-card.progress b { color: #8a5514; }
   .works-card span { font-size: 1.7vh; color: var(--ink); font-weight: 500; }
 
-  .works-head { display: grid; grid-template-columns: 1fr auto; gap: .8vw; padding: .8vh .9vw; font-size: 1.55vh; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .works-head { display: grid; grid-template-columns: 1fr auto; gap: .8vw; padding: .7vh .9vw; font-size: 1.5vh; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); }
   .works-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-  .works-page { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .9vh; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .works-page { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 1vh; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
   .works-page.active { opacity: 1; pointer-events: auto; }
-  .work-row { flex: 1; min-height: 0; background: var(--bg); border-radius: 12px; padding: 1vh .9vw; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .8vw; }
-  .work-info { min-width: 0; display: flex; flex-direction: column; gap: .35vh; }
-  .work-title { font-size: 1.85vh; font-weight: 700; color: var(--ink); line-height: 1.3; }
-  .work-sub { font-size: 1.55vh; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .work-status { display: flex; flex-direction: column; align-items: flex-end; gap: .4vh; flex: none; }
-  .work-pill { font-size: 1.45vh; font-weight: 700; padding: .4vh .75vw; border-radius: 99px; white-space: nowrap; }
-  .work-pill.done { background: #dff0e8; color: var(--green); }
-  .work-pill.progress { background: var(--gold-soft); color: #7a4a14; }
+  .work-row { flex: 1; min-height: 0; background: linear-gradient(135deg, #fbfdfb 0%, #f1f5f2 100%); border: 1px solid var(--line); border-inline-start: 4px solid #9aa6a0; border-radius: 14px; padding: 1vh 1vw; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .85vw; box-shadow: 0 3px 10px rgba(0, 67, 58, .045); }
+  .work-row.done { border-inline-start-color: var(--green); background: linear-gradient(135deg, #f8fcfa 0%, #edf6f1 100%); }
+  .work-row.progress { border-inline-start-color: var(--gold); background: linear-gradient(135deg, #fffdf9 0%, #f8f1e4 100%); }
+  .work-num { width: 4.2vh; height: 4.2vh; border-radius: 11px; background: #fff; border: 1px solid #e2e8e4; color: var(--green); font-size: 1.75vh; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 2px 5px rgba(0, 0, 0, .04); }
+  .work-row.progress .work-num { color: #8a5514; border-color: #ead8bb; }
+  .work-info { min-width: 0; display: flex; flex-direction: column; gap: .25vh; }
+  .work-title { font-size: 1.9vh; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .work-sub { font-size: 1.5vh; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .work-status { display: flex; flex-direction: column; align-items: flex-end; gap: .45vh; flex: none; }
+  .work-pill { font-size: 1.45vh; font-weight: 700; padding: .42vh .8vw; border-radius: 99px; white-space: nowrap; display: inline-flex; align-items: center; gap: .4vw; }
+  .work-pill::before { content: ""; width: .8vh; height: .8vh; border-radius: 50%; background: currentColor; flex: none; }
+  .work-pill.done { background: #d9eee3; color: var(--green); }
+  .work-pill.progress { background: #f3e2c4; color: #7a4a14; }
+  .work-pill.progress::before { animation: pulse-dot 1.8s ease-in-out infinite; }
   .work-pill.pending { background: #e8ecea; color: #4d5954; }
-  .work-pct { font-size: 1.55vh; font-weight: 700; color: var(--muted); }
+  .work-pct { font-size: 1.35vh; font-weight: 700; color: #7a5c32; background: rgba(255, 255, 255, .75); border: 1px dashed #d9c29e; border-radius: 8px; padding: .18vh .55vw; white-space: nowrap; }
+  @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.82); } }
+  @media (prefers-reduced-motion: reduce) { .work-pill.progress::before { animation: none; } }
 
   .works-pager { display: flex; justify-content: center; gap: .45vw; min-height: 1vh; }
   .works-pager span { width: 1vh; height: 1vh; border-radius: 99px; background: var(--line); transition: all .3s ease; }
@@ -68,20 +76,23 @@
   .src { font-size: 1.45vh; color: var(--muted); border-top: 1px solid var(--line); padding-top: .8vh; }
 
   .projects { position: relative; flex: 1; min-height: 0; overflow: hidden; }
-  .project-page { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1vw; opacity: 0; pointer-events: none; transition: opacity .45s ease; }
+  .project-page { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1vw; opacity: 0; pointer-events: none; transition: opacity .45s ease; padding: .2vh; }
   .project-page.active { opacity: 1; pointer-events: auto; }
-  .project { background: var(--bg); border-radius: 14px; padding: 1.6vh 1.1vw; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2vh; }
-  .project.cta-card { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); color: #fff; justify-content: center; align-items: center; text-align: center; gap: .9vh; box-shadow: inset 0 -3px 0 var(--gold); }
-  .project.cta-card strong { font-size: 2.3vh; font-weight: 900; line-height: 1.4; }
-  .project.cta-card span { font-size: 1.7vh; color: #cfe6df; }
+  .project { background: linear-gradient(180deg, #fcfdfc 0%, #f1f5f2 100%); border: 1px solid var(--line); border-top: 4px solid #c65f3d; border-radius: 15px; padding: 1.6vh 1.15vw; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1vh; box-shadow: 0 4px 14px rgba(0, 67, 58, .055); }
+  .project.st-near { border-top-color: var(--gold); }
+  .project.st-done { border-top-color: var(--green); }
+  .project.cta-card { background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%); border: 0; border-top: 4px solid var(--gold); color: #fff; justify-content: center; align-items: center; text-align: center; gap: 1vh; box-shadow: 0 6px 18px rgba(0, 67, 58, .18); }
+  .project.cta-card strong { font-size: 2.35vh; font-weight: 900; line-height: 1.4; }
+  .project.cta-card span { font-size: 1.7vh; color: #d6ebe4; background: rgba(255, 255, 255, .1); padding: .55vh 1.1vw; border-radius: 99px; border: 1px solid rgba(240, 201, 138, .35); }
   .projects-pager { display: flex; justify-content: center; gap: .45vw; min-height: 1vh; }
   .projects-pager span { width: 1vh; height: 1vh; border-radius: 99px; background: var(--line); transition: all .3s ease; }
   .projects-pager span.active { width: 2.6vh; background: var(--gold); }
-  .project .name { font-size: 2.1vh; font-weight: 700; line-height: 1.45; }
+  .project .name { font-size: 2.2vh; font-weight: 900; line-height: 1.35; color: var(--ink); }
   .project .meta { font-size: 1.7vh; color: var(--muted); display: flex; justify-content: space-between; gap: 1vw; }
-  .project .meta b { color: var(--green); font-weight: 700; }
-  .bar { height: 1.1vh; background: #fff; border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
-  .bar div { height: 100%; background: var(--gold); border-radius: 99px; }
+  .project .meta b { color: var(--ink); font-weight: 700; }
+  .bar { height: 1.35vh; background: #fff; border-radius: 99px; overflow: hidden; border: 1px solid #d7e0db; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .06); }
+  .bar div { height: 100%; background: linear-gradient(90deg, var(--gold) 0%, #d89b46 100%); border-radius: 99px; }
+  .project.st-done .bar div { background: linear-gradient(90deg, var(--green) 0%, #19876e 100%); }
 
   .qr-row { display: flex; align-items: center; justify-content: center; gap: 1.4vw; background: var(--gold-soft); border-radius: 14px; padding: 1.2vh 1.4vw; }
   .qr-row #qr { width: 11.5vh; height: 11.5vh; flex: none; background: #fff; border-radius: 10px; padding: .6vh; }
@@ -105,14 +116,13 @@
   .project .pill.done { background: #dff0e8; color: var(--green); }
   .project .pill.near { background: var(--gold-soft); color: #7a4a14; }
   .project .pill.need { background: #fbe9e4; color: #8a3b1f; }
-  .project .pct { font-size: 2.6vh; font-weight: 700; color: var(--green); }
-  .project .place { font-size: 1.7vh; color: var(--muted); margin-top: .3vh; }
-  .project .foot { display: flex; justify-content: space-between; gap: 1vw; font-size: 1.6vh; color: var(--muted); border-top: 1px solid var(--line); padding-top: .9vh; }
-  .project .meta b { color: var(--ink); }
+  .project .pct { font-size: 2.8vh; font-weight: 900; color: var(--green); line-height: 1; }
+  .project .place { font-size: 1.7vh; color: var(--muted); margin-top: .3vh; font-weight: 500; }
+  .project .foot { display: flex; justify-content: space-between; gap: 1vw; font-size: 1.55vh; color: var(--muted); border-top: 1px solid var(--line); padding-top: .85vh; }
   .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1vw; }
-  .chip { background: var(--bg); border-radius: 12px; padding: 1.2vh .8vw; display: flex; flex-direction: column; gap: .3vh; }
-  .chip b { font-size: 3vh; color: var(--green); white-space: nowrap; }
-  .chip span { font-size: 1.7vh; color: var(--muted); }
+  .chip { background: linear-gradient(135deg, #f6fbf8 0%, #e9f3ee 100%); border: 1px solid #d4e3db; border-inline-start: 4px solid var(--green); border-radius: 14px; padding: 1.25vh 1vw; display: flex; flex-direction: column; gap: .25vh; box-shadow: 0 3px 10px rgba(0, 67, 58, .045); }
+  .chip b { font-size: 3.3vh; font-weight: 900; color: var(--green); white-space: nowrap; line-height: 1.1; }
+  .chip span { font-size: 1.7vh; color: var(--muted); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -357,14 +367,16 @@ const worksPerPage = 6;
 for (let i = 0; i < CONFIG.works.length; i += worksPerPage) {
   const page = document.createElement('div');
   page.className = 'works-page';
-  CONFIG.works.slice(i, i + worksPerPage).forEach(w => {
+  CONFIG.works.slice(i, i + worksPerPage).forEach((w, idx) => {
     const meta = workStatusMeta[w.status] || workStatusMeta.pending;
     const row = document.createElement('div');
-    row.className = 'work-row';
+    row.className = 'work-row ' + meta.cls;
+    const num = String(i + idx + 1).padStart(2, '0');
     const pctText = typeof w.pct === 'number'
       ? 'النسبة: ' + w.pct + '%'
       : (w.pct ? 'النسبة: ' + String(w.pct) : '');
     row.innerHTML =
+      '<div class="work-num">' + num + '</div>' +
       '<div class="work-info"><div class="work-title"></div>' +
       (w.place ? '<div class="work-sub"></div>' : '') + '</div>' +
       '<div class="work-status"><span class="work-pill ' + meta.cls + '">' + meta.label + '</span>' +
@@ -416,7 +428,7 @@ for (let i = 0; i < CONFIG.projects.length; i += perPage) {
     const remaining = Math.max(0, p.goal - p.collected);
     const st = statusOf(pct);
     const el = document.createElement('div');
-    el.className = 'project';
+    el.className = 'project st-' + st.cls;
     el.innerHTML =
       '<div class="top"><span class="pill ' + st.cls + '">' + st.label + '</span><span class="pct">' + pct + '%</span></div>' +
       '<div><div class="name"></div><div class="place"></div></div>' +
